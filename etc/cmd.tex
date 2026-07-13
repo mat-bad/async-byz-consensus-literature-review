@@ -1,0 +1,196 @@
+% =====================================================================
+% cmd.tex — تنظیمات کلی سند
+% این فایل بر پایه‌ی فایل «cmd.tex» موجود در قالب اولیه‌ی شما نوشته شده،
+% اما هرجا که با ضوابط استاد (اسلایدهای «چگونه درست بنویسیم») مغایرت
+% داشت، اصلاح شده است. محل هر اصلاح با یک توضیحِ کوتاه مشخص شده.
+% =====================================================================
+
+\usepackage{amsthm,amssymb,amsmath,amsfonts}
+
+% ---------------------------------------------------------------
+% حاشیه‌ی صفحه: طبق خواسته‌ی استاد، هر چهار طرف باید ۲/۵ سانتی‌متر
+% باشد. در قالب اولیه، حاشیه‌ی پایین ۳ سانتی‌متر بود که اصلاح شد.
+% ---------------------------------------------------------------
+\usepackage[a4paper, top=25mm, bottom=25mm, left=25mm, right=25mm]{geometry}
+
+\usepackage[pagebackref=false,colorlinks,linkcolor=black,citecolor=black]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\AtBeginDocument{%
+    \crefname{equation}{برابری}{equations}%
+    \crefname{chapter}{فصل}{chapters}%
+    \crefname{section}{بخش}{sections}%
+    \crefname{appendix}{پیوست}{appendices}%
+    \crefname{enumi}{مورد}{items}%
+    \crefname{footnote}{زیرنویس}{footnotes}%
+    \crefname{figure}{شکل}{figures}%
+    \crefname{table}{جدول}{tables}%
+    \crefname{theorem}{قضیه}{theorems}%
+    \crefname{lemma}{لم}{lemmas}%
+    \crefname{corollary}{نتیجه}{corollaries}%
+    \crefname{proposition}{گزاره}{propositions}%
+    \crefname{definition}{تعریف}{definitions}%
+    \crefname{result}{نتیجه}{results}%
+    \crefname{example}{مثال}{examples}%
+    \crefname{remark}{نکته}{remarks}%
+    \crefname{note}{یادداشت}{notes}%
+    \crefname{observation}{مشاهده}{observations}%
+    \crefname{algorithm}{الگوریتم}{algorithms}%
+    \crefname{cproof}{برهان}{cproofs}%
+}
+
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{color}
+
+% ---------------------------------------------------------------
+% فاصله‌ی سطرها: طبق خواسته‌ی استاد سند باید «تک‌فاصله» باشد.
+% در قالب اولیه به‌اشتباه \doublespacing استفاده شده بود.
+% ---------------------------------------------------------------
+\usepackage{setspace}
+\singlespacing
+
+% ---------------------------------------------------------------
+% تورفتگیِ آغاز پاراگراف: طبق خواسته‌ی استاد باید ۰/۷ سانتی‌متر باشد
+% و اولین پاراگراف بعد از هر عنوان هم باید تورفتگی داشته باشد
+% (در قالب اولیه هیچ‌کدام از این دو تنظیم نشده بود).
+% ---------------------------------------------------------------
+\usepackage{indentfirst}
+\setlength{\parindent}{0.7cm}
+
+\usepackage{titletoc}
+\usepackage{tocloft}
+\usepackage{enumitem}
+
+% ---------------------------------------------------------------
+% فاصله‌ی قبل از هر عنوان بخش: طبق خواسته‌ی استاد باید معادل یک
+% خط خالی باشد. در قالب اولیه این فاصله تنظیم نشده بود.
+% ---------------------------------------------------------------
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1\baselineskip}{0.5\baselineskip}
+\titlespacing*{\subsection}{0pt}{0.8\baselineskip}{0.4\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{0.6\baselineskip}{0.3\baselineskip}
+
+\usepackage{algorithm}
+\usepackage[noend]{algorithmic}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+\usepackage{tabularx}
+\makeatletter
+\newcommand{\multiline}[1]{%
+  \begin{tabularx}{\dimexpr\linewidth-\ALG@thistlm}[t]{@{}X@{}}
+    #1
+  \end{tabularx}
+}
+\makeatother
+
+\usepackage{float}
+\usepackage{verbatim}
+\makeindex
+\usepackage{sectsty}
+\usepackage{xepersian}
+\SepMark{-}
+
+% ---------------------------------------------------------------
+% قلم متن اصلی: طبق خواسته‌ی استاد باید «بی‌نازنین» و اندازه‌ی ۱۳
+% باشد. تنظیم دقیق اندازه در «main.tex» انجام می‌شود؛ اینجا فقط
+% خانواده‌ی قلم معرفی می‌شود (مسیر «fonts/» باید فایل‌های .ttf زیر
+% را داشته باشد: «B Nazanin.ttf» و «B Nazanin Bold.ttf»).
+% ---------------------------------------------------------------
+\settextfont[Scale=1.2,Path=fonts/,BoldFont=B Nazanin Bold.ttf]{B Nazanin.ttf}
+\setlatintextfont[Path=fonts/]{Times New Roman}
+\renewcommand{\labelitemi}{$\bullet$}
+
+
+
+% «\ENfootnote» برای معادل انگلیسیِ اصطلاحات، به‌عنوان پاورقیِ
+% چپ‌چین با قلمِ تایمز‌نیو‌رومنِ اندازه‌ی ۱۱ به کار می‌رود.
+% نکته‌ی مهم: اینجا از دستورِ درون‌خطیِ «\lr» استفاده شده، نه از
+% محیطِ «latin»؛ چون محیط، خودش یک شکستِ پاراگراف و فاصله‌ی
+% عمودیِ اضافه (topsep/parskip) قبل و بعد از خودش درج می‌کند و
+% همین، باعثِ فاصله‌ی زیاد بین پاورقی‌های متوالی می‌شد.
+\newcommand{\ENfootnote}[1]{%
+  \footnote{\fontsize{11pt}{13pt}\selectfont\lr{#1}}%
+}
+
+% % ---------------------------------------------------------------
+% % فاصله‌گذاریِ ناحیه‌ی پاورقی
+% % ---------------------------------------------------------------
+% \setlength{\skip\footins}{12pt plus 4pt minus 2pt}
+% \renewcommand\footnoterule{%
+%   \kern-3pt
+%   \hrule width 0.4\columnwidth height 0.4pt
+%   \kern8pt
+% }
+% \setlength{\footnotesep}{9pt}
+
+
+\renewcommand{\footnotesize}{\fontsize{12pt}{15pt}\selectfont}
+
+
+% ---------------------------------------------------------------
+% فاصله‌گذاریِ ناحیه‌ی پاورقی:
+%   • فاصله‌ی بیشتر بین آخرین سطرِ متنِ اصلی و ناحیه‌ی پاورقی، تا
+%     پاورقی به متن نچسبد
+%   • خطِ جداکننده، به‌جای نیم‌خطِ پیش‌فرض (۰/۴ عرضِ ستون)، تمامِ
+%     عرضِ ستون را می‌پوشاند (خطِ کاملِ متقارن)
+%   • فاصله‌ی معقول و ثابت بین خودِ خط و اولین پاورقی، و بین
+%     پاورقی‌های متوالی
+% ---------------------------------------------------------------
+\setlength{\skip\footins}{18pt plus 4pt minus 2pt}
+\renewcommand\footnoterule{%
+  \kern2pt
+  \hrule width \columnwidth height 0.6pt
+  \kern10pt
+}
+\setlength{\footnotesep}{9pt}
+
+% ---------------------------------------------------------------
+% محیط «مرجع‌نگاری» جدید برای متن فهرست منابع: طبق خواسته‌ی استاد،
+% چون همه‌ی مراجع این گزارش انگلیسی‌زبان هستند، باید با قلم
+% تایمز‌نیو‌رومن اندازه‌ی ۱۱ و چپ‌چین نوشته شوند (نه با اندازه‌ی
+% نسبیِ \small که در قالب اولیه استفاده شده بود).
+% ---------------------------------------------------------------
+\newenvironment{referencesfont}{%
+  % \begin{latin}
+    \fontsize{11pt}{14pt}\selectfont
+}{%
+  % \end{latin}
+}
+
+% ---------------------------------------------------------------
+% نام‌های فارسیِ فهرست‌ها: طبق ساختار خواسته‌شده در بخش آغازین
+% (فهرست مطالب، فهرست شکل‌ها، فهرست جدول‌ها) باید به‌ترتیب پس از
+% چکیده بیایند.
+% ---------------------------------------------------------------
+% \renewcommand{\listfigurename}{فهرست شکل‌ها}
+% \renewcommand{\listtablename}{فهرست جدول‌ها}
+% \renewcommand{\abstractname}{چکیده}
+\renewcommand{\refname}{فهرست منابع}
+
+\theoremstyle{definition}
+\newtheorem{definition}{تعریف}[section]
+\newtheorem{remark}[definition]{نکته}
+\newtheorem{note}[definition]{یادداشت}
+\newtheorem{example}[definition]{نمونه}
+\newtheorem{question}[definition]{سوال}
+\newtheorem{remember}[definition]{یاداوری}
+\newtheorem{observation}[definition]{مشاهده}
+\theoremstyle{theorem}
+\newtheorem{theorem}[definition]{قضیه}
+\newtheorem{lemma}[definition]{لم}
+\newtheorem{proposition}[definition]{گزاره}
+\newtheorem{corollary}[definition]{نتیجه}
+\newtheorem*{cproof}{برهان}
+
+% ---------------------------------------------------------------
+% محیط «راهنما»: صرفاً برای این نسخه‌ی «طرحِ کلی» به‌کار می‌رود تا
+% توضیح هر بخش (چه می‌آید و از کدام مراجع استفاده می‌شود) از متنِ
+% نهاییِ علمی متمایز باشد. در نگارش نهایی این محیط و همه‌ی متن‌های
+% داخل آن باید حذف و با متن واقعی جایگزین شوند.
+% ---------------------------------------------------------------
+\newenvironment{placeholder}{%
+  \par\nopagebreak\noindent\itshape\begin{quote}
+}{%
+  \end{quote}\par
+}
