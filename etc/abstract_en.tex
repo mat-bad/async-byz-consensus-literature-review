@@ -6,15 +6,25 @@
 \begin{latin}
 \begin{abstract}
 \itshape
-[English abstract placeholder --- approximately 150 words, mirroring
-the Persian abstract at the front of the report: the consensus
-problem in asynchronous distributed systems and its importance; the
-FLP impossibility result and its fundamental limitation; the three
-main approaches used to circumvent it (randomization, partial
-synchrony, and relaxing termination); a short list of the protocol
-families surveyed in this report (randomized asynchronous agreement,
-Paxos, PBFT, HotStuff and its successors, and DAG-based protocols);
-and a closing summary of overall findings and open research
-directions, followed by three to five keywords.]
+Reaching agreement among distributed processes in the presence of
+faults, without any timing assumption, is one of the foundational
+problems in distributed computing, underlying real systems from
+replicated databases to blockchains. The FLP impossibility theorem
+shows that in a fully asynchronous model, no deterministic protocol
+can guarantee termination even against a single crash fault, a
+fundamental limitation that the literature on this topic has
+circumvented along three main paths: randomization, adopting partial
+synchrony, and relaxing the guarantee of deterministic termination.
+Following these three paths, this report surveys the protocol
+families of randomized asynchronous consensus, Paxos and PBFT,
+HotStuff and the modern generation of leader-based protocols, and
+finally fully asynchronous, Directed-Acyclic-Graph-based protocols,
+tracing their historical progression from the earliest theoretical
+formulations to today's practical, deployed systems, and showing
+that reliance on a fixed leader has gradually shifted from a design
+assumption to an engineering choice.
+
+\textbf{Keywords:} Byzantine consensus, asynchrony, FLP theorem,
+partial synchrony, Directed Acyclic Graph paradigm.
 \end{abstract}
 \end{latin}
