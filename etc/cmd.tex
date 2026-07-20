@@ -91,14 +91,17 @@
 \usepackage{xepersian}
 \SepMark{-}
 
+
+\usepackage{tablefootnote}
+
 % ---------------------------------------------------------------
 % قلم متن اصلی: طبق خواسته‌ی استاد باید «بی‌نازنین» و اندازه‌ی ۱۳
 % باشد. تنظیم دقیق اندازه در «main.tex» انجام می‌شود؛ اینجا فقط
 % خانواده‌ی قلم معرفی می‌شود (مسیر «fonts/» باید فایل‌های .ttf زیر
 % را داشته باشد: «B Nazanin.ttf» و «B Nazanin Bold.ttf»).
 % ---------------------------------------------------------------
-\settextfont[Scale=1,Path=fonts/,BoldFont=B Nazanin Bold.ttf]{B Nazanin.ttf}
-\setlatintextfont[Path=fonts/]{Times New Roman}
+\settextfont[Scale=1.2,Path=fonts/,BoldFont=B Nazanin Bold.ttf]{B Nazanin.ttf}
+\setlatintextfont[Path=fonts/,BoldFont=Times New Roman Bold.ttf,ItalicFont=Times New Roman Italic.ttf,BoldItalicFont=Times New Roman Bold Italic.ttf]{Times New Roman}
 \renewcommand{\labelitemi}{$\bullet$}
 
 
@@ -113,8 +116,8 @@
   \LTRfootnote{\fontsize{11pt}{13pt}\selectfont\lr{#1}}%
 }
 
-\newcommand{\FAfootnote}[1]{
-  \footnote{\fontsize{12pt}{13pt}\selectfont #1}
+\newcommand{\FAfootnote}[1]{%
+  \tablefootnote{\fontsize{12pt}{13pt}\selectfont #1}%
 }
 
 % % ---------------------------------------------------------------
