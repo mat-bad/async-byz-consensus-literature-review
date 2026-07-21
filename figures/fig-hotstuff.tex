@@ -1,0 +1,34 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\persianfont\footnotesize,
+  >=stealth
+]
+  % Leader node (center)
+  \node[draw, circle, thick, minimum size=1.4cm] (L) at (0,0) {\beginR لیدر\endR};
+
+  % Replica nodes around leader
+  \node[draw, circle, minimum size=1.2cm] (R1) at (0,3)    {\beginR کپی ۱\endR};
+  \node[draw, circle, minimum size=1.2cm] (R2) at (2.8,0.9) {\beginR کپی ۲\endR};
+  \node[draw, circle, minimum size=1.2cm] (R3) at (1.7,-2.6) {\beginR کپی ۳\endR};
+  \node[draw, circle, minimum size=1.2cm] (R4) at (-1.7,-2.6){\beginR کپی ۴\endR};
+  \node[draw, circle, minimum size=1.2cm] (R5) at (-2.8,0.9) {\beginR کپی ۵\endR};
+
+  % Broadcast arrows: leader -> each replica
+  \foreach \r in {R1,R2,R3,R4,R5} {
+    \draw[->, thick, blue!55!black, bend left=8] (L) to (\r);
+  }
+  % Vote arrows: each replica -> leader
+  \foreach \r in {R1,R2,R3,R4,R5} {
+    \draw[->, thick, teal!60!black, bend left=8] (\r) to (L);
+  }
+
+\end{tikzpicture}
+\caption[الگوی ارتباطی لیدرمحور هات‌استاف]{الگوی ارتباطی لیدرمحور هات‌استاف در هر گام (آماده‌سازی،
+پیش‌ثبت، ثبت، یا تصمیم): لیدر پیشنهاد یا گواهی حدنصابی را برای همه
+همه‌پخشی می‌کند (خطوط آبی)، و هر کپی تنها یک رأی به خود لیدر بازمی‌گرداند
+(خطوط سبز)، نه به کپی‌های دیگر. مقایسه کنید با الگوی همه‌به‌همه‌ی
+پی‌بی‌اف‌تی (\cref{fig:pbft-phases})؛ نبود ارتباط مستقیم میان کپی‌ها
+است که هزینه‌ی هر گام را از $O(n^2)$ به $O(n)$ کاهش می‌دهد.}
+\label{fig:hotstuff-star}
+\end{figure}

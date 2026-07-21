@@ -1,0 +1,78 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\persianfont\footnotesize,
+  >=stealth
+]
+  % Lifeline top labels
+  \node at (0,0)    {\beginR کارخواه\endR};
+  \node at (2.5,0)  {\beginR کپی ۰ (لیدر)\endR};
+  \node at (5,0)    {\beginR کپی ۱\endR};
+  \node at (7.5,0)  {\beginR کپی ۲\endR};
+  \node[draw=red!60!black, thick, dashed, rounded corners, inner sep=2pt] at (10,0) {\beginR کپی ۳ (خراب)\endR};
+
+  % Lifelines
+  \draw[dashed, gray] (0,-0.4)   -- (0,-7.3);
+  \draw[dashed, gray] (2.5,-0.4) -- (2.5,-7.3);
+  \draw[dashed, gray] (5,-0.4)   -- (5,-7.3);
+  \draw[dashed, gray] (7.5,-0.4) -- (7.5,-7.3);
+  \draw[dashed, red!60!black]   (10,-0.4)  -- (10,-7.3);
+
+  % Phase labels (right margin)
+  \node[anchor=west, align=right] at (10.6,-1)   {\beginR درخواست\endR};
+  \node[anchor=west, align=right] at (10.6,-2.5) {\beginR آماده‌سازی پیش\endR};
+  \node[anchor=west, align=right] at (10.6,-3.85){\beginR آماده‌سازی\endR};
+  \node[anchor=west, align=right] at (10.6,-5.5) {\beginR ثبت\endR};
+  \node[anchor=west, align=right] at (10.6,-6.85){\beginR پاسخ\endR};
+
+  % Phase 1: request
+  \draw[->, thick] (0,-1) -- (2.5,-1);
+
+  % Phase 2: pre-prepare (leader -> R1,R2,R3)
+  \draw[->, thick] (2.5,-2.2) -- (5,-2.6);
+  \draw[->, thick] (2.5,-2.2) -- (7.5,-2.6);
+  \draw[->, thick] (2.5,-2.2) -- (10,-2.6);
+
+  % Phase 3: prepare (all-to-all among 4 replicas)
+  \draw[->, blue!55!black] (2.5,-3.5) -- (5,-4.2);
+  \draw[->, blue!55!black] (2.5,-3.5) -- (7.5,-4.2);
+  \draw[->, blue!55!black] (2.5,-3.5) -- (10,-4.2);
+  \draw[->, blue!55!black] (5,-3.5)   -- (2.5,-4.2);
+  \draw[->, blue!55!black] (5,-3.5)   -- (7.5,-4.2);
+  \draw[->, blue!55!black] (5,-3.5)   -- (10,-4.2);
+  \draw[->, blue!55!black] (7.5,-3.5) -- (2.5,-4.2);
+  \draw[->, blue!55!black] (7.5,-3.5) -- (5,-4.2);
+  \draw[->, blue!55!black] (7.5,-3.5) -- (10,-4.2);
+  \draw[->, red!55!black]  (10,-3.5)  -- (2.5,-4.2);
+  \draw[->, red!55!black]  (10,-3.5)  -- (5,-4.2);
+  \draw[->, red!55!black]  (10,-3.5)  -- (7.5,-4.2);
+
+  % Phase 4: commit (all-to-all among 4 replicas)
+  \draw[->, teal!60!black] (2.5,-5.1) -- (5,-5.8);
+  \draw[->, teal!60!black] (2.5,-5.1) -- (7.5,-5.8);
+  \draw[->, teal!60!black] (2.5,-5.1) -- (10,-5.8);
+  \draw[->, teal!60!black] (5,-5.1)   -- (2.5,-5.8);
+  \draw[->, teal!60!black] (5,-5.1)   -- (7.5,-5.8);
+  \draw[->, teal!60!black] (5,-5.1)   -- (10,-5.8);
+  \draw[->, teal!60!black] (7.5,-5.1) -- (2.5,-5.8);
+  \draw[->, teal!60!black] (7.5,-5.1) -- (5,-5.8);
+  \draw[->, teal!60!black] (7.5,-5.1) -- (10,-5.8);
+  \draw[->, red!55!black]  (10,-5.1)  -- (2.5,-5.8);
+  \draw[->, red!55!black]  (10,-5.1)  -- (5,-5.8);
+  \draw[->, red!55!black]  (10,-5.1)  -- (7.5,-5.8);
+
+  % Phase 5: reply (replicas -> client); faulty replica 3 fails to answer correctly
+  \draw[->, thick] (2.5,-6.4) -- (0,-6.9);
+  \draw[->, thick] (5,-6.4)   -- (0,-6.9);
+  \draw[->, thick] (7.5,-6.4) -- (0,-6.9);
+  \draw[->, red!60!black, dashed] (10,-6.4) -- (0,-6.9);
+
+\end{tikzpicture}
+\caption[الگوی پیام‌رسانی پی‌بی‌اف‌تی]{الگوی پیام‌رسانی پی‌بی‌اف‌تی در حالت عادی، با $n=4$ و $f=1$. پس
+از درخواست کارخواه، لیدر (کپی ۰) گام آماده‌سازی پیش را آغاز می‌کند و دو
+گام آماده‌سازی و ثبت به‌صورت همه‌به‌همه میان چهار کپی طی می‌شود (خطوط
+آبی و سبز)؛ کارخواه با دیدن $f+1=2$ پاسخ مطابق، درخواست را پذیرفته
+تلقی می‌کند، حتی اگر کپی ۳ (بیزانسی، با خطوط قرمز) پاسخی نادرست بفرستد
+یا اصلاً پاسخ ندهد.}
+\label{fig:pbft-phases}
+\end{figure}

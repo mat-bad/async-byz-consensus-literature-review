@@ -1,0 +1,83 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\persianfont\footnotesize,
+  >=stealth,
+  vertex/.style={draw, circle, fill=white, minimum size=0.55cm, inner sep=0pt},
+  leadervertex/.style={draw=red!60!black, thick, circle, fill=red!12, minimum size=0.6cm, inner sep=0pt}
+]
+  % Round labels
+  \foreach \c/\lbl in {0/{دور ۱}, 3/{دور ۲}, 6/{دور ۳}, 9/{دور ۴}} {
+    \node[font=\persianfont\bfseries\footnotesize] at (\c,3.2) {\beginR \lbl\endR};
+  }
+
+  % Round 1 vertices (4 processes)
+  \node[vertex] (a1) at (0,2.2) {};
+  \node[vertex] (a2) at (0,1.1) {};
+  \node[vertex] (a3) at (0,0)   {};
+  \node[vertex] (a4) at (0,-1.1){};
+
+  % Round 2 vertices
+  \node[leadervertex] (b1) at (3,2.2) {};
+  \node[vertex] (b2) at (3,1.1) {};
+  \node[vertex] (b3) at (3,0)   {};
+  \node[vertex] (b4) at (3,-1.1){};
+
+  % Round 3 vertices
+  \node[vertex] (c1) at (6,2.2) {};
+  \node[vertex] (c2) at (6,1.1) {};
+  \node[vertex] (c3) at (6,0)   {};
+  \node[vertex] (c4) at (6,-1.1){};
+
+  % Round 4 vertices
+  \node[leadervertex] (d1) at (9,2.2) {};
+  \node[vertex] (d2) at (9,1.1) {};
+  \node[vertex] (d3) at (9,0)   {};
+  \node[vertex] (d4) at (9,-1.1){};
+
+  % Strong edges: round 2 -> round 1 (each vertex references a quorum, here 3 of 4, of previous round)
+  \foreach \x in {b1,b2,b3,b4} {
+    \foreach \y in {a1,a2,a3} {
+      \draw[-, gray] (\x) -- (\y);
+    }
+  }
+  % Strong edges: round 3 -> round 2
+  \foreach \x in {c1,c2,c3,c4} {
+    \foreach \y in {b1,b2,b3} {
+      \draw[-, gray] (\x) -- (\y);
+    }
+  }
+  % Strong edges: round 4 -> round 3
+  \foreach \x in {d1,d2,d3,d4} {
+    \foreach \y in {c1,c2,c3} {
+      \draw[-, gray] (\x) -- (\y);
+    }
+  }
+
+  % Weak edge example: c4 also references a4 (an otherwise-orphaned vertex not reached via strong edges)
+  \draw[-, orange!80!black, dashed, thick] (c4) -- (a4);
+
+  % Wave grouping (dashed boxes)
+  \draw[dashed, blue!50!black, rounded corners] (-0.7,2.9) rectangle (3.7,-1.8);
+  \node[font=\persianfont\footnotesize, blue!50!black] at (1.5,-2.3) {\beginR موج ۱\endR};
+  \draw[dashed, blue!50!black, rounded corners] (5.3,2.9) rectangle (9.7,-1.8);
+  \node[font=\persianfont\footnotesize, blue!50!black] at (7.5,-2.3) {\beginR موج ۲\endR};
+
+  % Legend
+  \node[vertex] at (11.3,2.2) {};
+  \node[font=\persianfont\footnotesize, anchor=west] at (11.6,2.2) {\beginR رأس معمولی\endR};
+  \node[leadervertex] at (11.3,1.4) {};
+  \node[font=\persianfont\footnotesize, anchor=west] at (11.6,1.4) {\beginR رأس لیدر\endR};
+  \draw[-, gray] (11.05,0.6) -- (11.55,0.6);
+  \node[font=\persianfont\footnotesize, anchor=west] at (11.6,0.6) {\beginR یال قوی\endR};
+  \draw[-, orange!80!black, dashed, thick] (11.05,-0.2) -- (11.55,-0.2);
+  \node[font=\persianfont\footnotesize, anchor=west] at (11.6,-0.2) {\beginR یال ضعیف\endR};
+
+\end{tikzpicture}
+\caption[ساختار گراف بی‌دور جهت‌دار]{ساختار گراف بی‌دور جهت‌دار (داگ) با $n=4$ فرایند. هر رأس به
+حدنصابی از رئوس دور پیش ارجاع می‌دهد (یال قوی، خاکستری)؛ رأسی که از
+طریق یال قوی در دسترس نیست همچنان می‌تواند از طریق یک یال ضعیف
+(نارنجی، تنها در داگ‌رایدر) به داگ راه یابد. رئوس لیدر (قرمز) در پایان
+هر موج به‌طور بازگشت‌نگر برگزیده می‌شوند.}
+\label{fig:dag-structure}
+\end{figure}

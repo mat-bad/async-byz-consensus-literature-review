@@ -1,0 +1,40 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\persianfont\footnotesize,
+  >=stealth
+]
+  % Round r
+  \node[draw, thick, rounded corners, minimum width=2.6cm, minimum height=0.9cm] (P1) at (0,0)   {\beginR پیشنهاد\endR};
+  \node[draw, rounded corners, minimum width=2.6cm, minimum height=0.9cm] (V1) at (3.4,0) {\beginR پیش‌رأی\endR};
+  \node[draw, rounded corners, minimum width=2.6cm, minimum height=0.9cm] (C1) at (6.8,0) {\beginR پیش‌ثبت\endR};
+  \draw[->, thick] (P1) -- (V1);
+  \draw[->, thick] (V1) -- (C1);
+  \node[above=0.35cm of P1, font=\persianfont\bfseries\footnotesize] {\beginR دور $r$\endR};
+
+  % Round r+1
+  \node[draw, thick, rounded corners, minimum width=2.6cm, minimum height=0.9cm] (P2) at (0,-3.6)   {\beginR پیشنهاد\endR};
+  \node[draw, rounded corners, minimum width=2.6cm, minimum height=0.9cm] (V2) at (3.4,-3.6) {\beginR پیش‌رأی\endR};
+  \node[draw, rounded corners, minimum width=2.6cm, minimum height=0.9cm] (C2) at (6.8,-3.6) {\beginR پیش‌ثبت\endR};
+  \draw[->, thick] (P2) -- (V2);
+  \draw[->, thick] (V2) -- (C2);
+  \node[above=0.35cm of P2, font=\persianfont\bfseries\footnotesize] {\beginR دور $r+1$\endR};
+
+  % Locked value / valid value carried forward from round r's precommit to round r+1's proposal
+  % (straight line, label placed near the C1 end for clearance from the P2 box)
+  \draw[->, thick, red!60!black, dashed] (C1) -- (P2)
+    node[
+        midway,
+        above right=4pt,
+        xshift=20pt,
+        yshift=-20pt
+    ] {\beginR مقدار قفل‌شده/معتبر\endR};
+\end{tikzpicture}
+\caption[ساختار دوری تندرمینت]{ساختار دوری تندرمینت: در هر دور، سه پیام رد‌و‌بدل می‌شود
+(پیشنهاد، پیش‌رأی، پیش‌ثبت)، و در صورت نرسیدن به تصمیم، پروتکل به دور
+بعد می‌رود. نوآوری اصلی تندرمینت \lr{--} مقدار معتبر/دور معتبر \lr{--}
+دقیقاً همان چیزی است که خط قرمز نقطه‌چین نشان می‌دهد: وضعیتی که در دور
+$r$ به‌دست آمده (چه با قفل‌شدن یک فرایند، چه صرفاً با دیدن پیشنهادی
+معتبر)، بدون هیچ پیام اضافه‌ای، به پیشنهاد دور $r+1$ منتقل می‌شود.}
+\label{fig:tendermint-rounds}
+\end{figure}
