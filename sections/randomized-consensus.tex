@@ -8,10 +8,7 @@
 \eqref{eq:optimal-bound} (که در زیربخش ۳-۲ صورت‌بندی شد) و، هم‌زمان،
 حذف نیاز به یک نهاد امین از پیش اعتمادشده، دانست.
 
-\begin{equation}
-\label{eq:optimal-bound}
-n > 3f
-\end{equation}
+
 
 \subsection{ایده‌ی بن‌اور: اجماع تصادفی با سکه‌ی محلی}
 
@@ -34,15 +31,7 @@ n > 3f
 نیاز دارد \lr{--} کرانی که بن‌اور خود تصریح می‌کند بهینه‌بودنش
 اثبات‌نشده است.
 
-\begin{equation}
-\label{eq:benor-crash}
-n > 2f
-\end{equation}
 
-\begin{equation}
-\label{eq:benor-byzantine}
-n \geq 5f+1
-\end{equation}
 
 تعداد دورهای موردانتظار برای رسیدن به توافق، در حالت کلی، می‌تواند
 به‌صورت نمایی با تعداد فرایندها رشد کند، اما در شرایطی که تعداد
@@ -64,10 +53,7 @@ n \geq 5f+1
 میان فرایندها تسهیم می‌کند، به‌طوری که کمترین تعداد سهم لازم برای
 بازسازی هر بیت برابر است با رابطه‌ی \eqref{eq:rabin-threshold}.
 
-\begin{equation}
-\label{eq:rabin-threshold}
-k_{\min} = f+1
-\end{equation}
+
 
 هر دور از پروتکل رابین سه گام دارد: نخست، هر فرایند مقدار پیشنهادی خود
 را با دیگران مبادله می‌کند (رأی‌گیری)؛ سپس، فرایندها با تبادل سهم‌های
@@ -85,10 +71,7 @@ k_{\min} = f+1
 امین که پیش از اجرا هرگز خراب نشود وابسته است، فرضی که در بسیاری از
 کاربردهای واقعی پذیرفتنی نیست.
 
-\begin{equation}
-\label{eq:rabin-bound}
-f < n/10
-\end{equation}
+
 
 \subsection{پروتکل فلدمن-میکالی: اجماع بهینه با تعداد دور ثابت موردانتظار}
 
@@ -130,15 +113,7 @@ Broadcast} در حضور خطای بیزانسی ارائه کرد که، برخ
 جمع‌شدنِ تعداد کافی از پیام‌های آماده (رابطه‌ی \eqref{eq:bracha-ready})،
 مقدار نهایتاً پذیرفته می‌شود.
 
-\begin{equation}
-\label{eq:bracha-echo}
-\#\text{echo} > \frac{n+f}{2}
-\end{equation}
 
-\begin{equation}
-\label{eq:bracha-ready}
-\#\text{ready} \geq 2f+1
-\end{equation}
 
 از آنجا که با شرط رابطه‌ی \eqref{eq:optimal-bound}، هر دو مجموعه‌ای به
 اندازه‌ی آستانه‌ی رابطه‌ی \eqref{eq:bracha-echo} همواره دست‌کم در یک
@@ -149,10 +124,7 @@ Broadcast} در حضور خطای بیزانسی ارائه کرد که، برخ
 به‌شمار می‌رود و، همان‌طور که در زیربخش بعد دیده خواهد شد، جزئی سازنده
 از بسیاری از پروتکل‌های اجماع تصادفیِ بعدی است.
 
-\begin{equation}
-\label{eq:bracha-complexity}
-\mathcal{O}(n^2)
-\end{equation}
+
 
 \subsection{سکه‌ی مشترک عملی: پروتکل کشین و دیگران}
 
